@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LUMIÈRE Cosméticos Premium — site de demonstração de boutique fictícia de cosméticos de luxo e maquiagem premium.">
+<title>LUMIÈRE Cosméticos Premium | Site de Demonstração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#faf7f1; --ivory2:#f3ecdf; --surface:#ffffff; --ink:#17130c; --ink2:#241c10;
+  --muted:#7a6c55; --gold:#b08d3e; --gold2:#d4af37; --goldsoft:#e9dcc0; --border:#e3d7bf;
+  --shadow:0 10px 34px rgba(23,19,12,.12); --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;font-weight:300}
+img{max-width:100%;display:block}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1160px,92%);margin:0 auto}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.demo-badge{position:fixed;bottom:14px;right:14px;z-index:60;background:var(--ink);color:var(--gold2);font-weight:500;font-size:.8rem;letter-spacing:.06em;padding:.55rem .95rem;border:1px solid var(--gold);border-radius:999px;box-shadow:var(--shadow)}
+.topbar{background:var(--ink);color:var(--goldsoft);text-align:center;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;padding:.5rem 1rem}
+header.site-header{position:sticky;top:0;z-index:50;background:rgba(250,247,241,.96);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.7rem;font-weight:700;letter-spacing:.28em;color:var(--ink)}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-family:"Jost",sans-serif;font-size:.58rem;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--muted)}
+nav.main-nav ul{display:flex;gap:1.6rem;list-style:none}
+nav.main-nav a{color:var(--ink);font-weight:400;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+nav.main-nav a:hover{color:var(--gold);text-decoration:none}
+.menu-btn{display:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.5rem .8rem;font-size:1.05rem;cursor:pointer;color:var(--ink)}
+.hero{background:var(--ink);color:var(--ivory);padding:4.2rem 0 4.6rem;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 85% 10%,rgba(212,175,55,.22),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;position:relative}
+.eyebrow{letter-spacing:.4em;text-transform:uppercase;font-size:.75rem;color:var(--gold2);margin-bottom:1.1rem}
+.hero h1{font-size:3.1rem;line-height:1.08;font-weight:600;margin-bottom:1.2rem}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p{color:#d9cfb8;max-width:34rem;margin-bottom:2rem;font-size:1.06rem}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--ink);padding:.9rem 1.9rem;border-radius:999px;font-weight:600;letter-spacing:.06em;border:none;cursor:pointer;font-size:.98rem;text-transform:uppercase}
+.btn:hover{text-decoration:none;filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold);margin-left:.7rem}
+.hero img{border-radius:var(--radius);box-shadow:0 24px 60px rgba(0,0,0,.5);aspect-ratio:4/3;object-fit:cover;width:100%;border:1px solid rgba(212,175,55,.35)}
+.hero-stats{display:flex;gap:2.4rem;margin-top:2.4rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.7rem;color:var(--gold2)}
+.hero-stats div span{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#bdb096}
+section{padding:4rem 0}
+.section-head{text-align:center;max-width:44rem;margin:0 auto 2.6rem}
+.section-head .eyebrow{color:var(--gold)}
+.section-head h2{font-size:2.4rem;font-weight:600;margin-bottom:.6rem}
+.section-head p{color:var(--muted)}
+.brands{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.2rem 0}
+.brand-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;text-align:center}
+.brand{font-family:"Cormorant Garamond",serif;font-size:1.45rem;letter-spacing:.14em;color:var(--ink2);padding:1.1rem .4rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--ivory)}
+.brand small{display:block;font-family:"Jost",sans-serif;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+.brands-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:1.6rem}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2.2rem}
+.filter-btn{background:var(--surface);color:var(--ink);border:1px solid var(--border);padding:.55rem 1.3rem;border-radius:999px;cursor:pointer;font-weight:500;letter-spacing:.06em;font-family:"Jost",sans-serif;font-size:.92rem}
+.filter-btn.active{background:var(--ink);color:var(--gold2);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.6rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.card-body{padding:1.4rem 1.4rem 1.6rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.card .brandline{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.card-body h3{font-size:1.45rem;font-weight:600;line-height:1.2}
+.card-body p{color:var(--muted);font-size:.95rem;flex:1}
+.price{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.5rem;color:var(--ink)}
+.price small{font-family:"Jost",sans-serif;font-weight:300;font-size:.8rem;color:var(--muted)}
+.card .btn{align-self:flex-start;padding:.65rem 1.3rem;font-size:.85rem;margin-top:.5rem}
+.ritual{background:var(--ink2);color:var(--ivory)}
+.ritual .section-head p{color:#c9bb9c}
+.ritual-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.ritual img{border-radius:var(--radius);aspect-ratio:4/3.6;object-fit:cover;width:100%;border:1px solid rgba(212,175,55,.3)}
+.steps{display:flex;flex-direction:column;gap:1.5rem}
+.step{display:flex;gap:1.2rem}
+.step-num{font-family:"Cormorant Garamond",serif;font-size:2rem;color:var(--gold2);border:1px solid var(--gold);border-radius:50%;width:3.4rem;height:3.4rem;flex:0 0 3.4rem;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:1.4rem;margin-bottom:.25rem}
+.step p{color:#c9bb9c;font-size:.96rem}
+.testimonials .cards{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.testi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;box-shadow:var(--shadow)}
+.stars{color:var(--gold2);font-size:1.05rem;letter-spacing:.25em;margin-bottom:.8rem}
+.testi p{font-family:"Cormorant Garamond",serif;font-size:1.2rem;font-style:italic;line-height:1.45;color:var(--ink2)}
+.testi footer{margin-top:1rem;color:var(--muted);font-size:.9rem}
+.testi footer strong{color:var(--ink);display:block;font-size:.98rem}
+.contact{background:var(--ivory2);border-top:1px solid var(--border)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact h2{font-size:2.3rem;font-weight:600;margin-bottom:.8rem}
+.contact p{color:var(--muted);margin-bottom:1rem}
+.contact ul{list-style:none;color:var(--muted)}
+.contact ul li{margin-bottom:.5rem}
+.contact ul strong{color:var(--ink);font-weight:500}
+.hours{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;box-shadow:var(--shadow)}
+.hours h3{font-size:1.5rem;margin-bottom:1rem}
+.hours table{width:100%;border-collapse:collapse;font-size:.96rem}
+.hours td{padding:.45rem 0;border-bottom:1px solid var(--border);color:var(--muted)}
+.hours td:last-child{text-align:right;color:var(--ink);font-weight:400}
+footer.site-footer{background:var(--ink);color:#bdb096;padding:2.6rem 0 2rem;text-align:center}
+footer.site-footer .logo{color:var(--ivory)}
+footer.site-footer p{font-size:.88rem;margin-top:.7rem}
+.wa-float{position:fixed;bottom:14px;left:14px;z-index:60;background:#1faa55;color:#fff;font-weight:600;font-size:.9rem;padding:.7rem 1.15rem;border-radius:999px;box-shadow:var(--shadow)}
+.wa-float:hover{text-decoration:none;filter:brightness(1.06)}
+@media (max-width:860px){
+  .hero-grid,.ritual-grid,.contact-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.3rem}
+  .brand-grid{grid-template-columns:repeat(2,1fr)}
+  nav.main-nav{display:none;width:100%}
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column;gap:.7rem;padding:.8rem 0}
+  .header-inner{flex-wrap:wrap}
+  .menu-btn{display:block}
+  .btn.ghost{margin-left:0;margin-top:.7rem}
+}
+</style>
+</head>
+<body>
+<div class="demo-badge">Site de demonstração</div>
+<div class="topbar">Curadoria de luxo · Atendimento personalizado · Envio para todo o Brasil</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#">LUMI<span>È</span>RE<small>Cosméticos Premium</small></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#marcas">Marcas</a></li>
+        <li><a href="#colecao">Coleção</a></li>
+        <li><a href="#ritual">O Ritual</a></li>
+        <li><a href="#depoimentos">Clientes</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Boutique de beleza de luxo</p>
+        <h1>Beleza rara, <em>curadoria</em> impecável</h1>
+        <p>A LUMIÈRE reúne as maisons de beleza mais desejadas do mundo em uma boutique feita para quem entende que cosmético premium é experiência: fragrâncias icônicas, maquiagem de alta performance e skincare de última geração, selecionados um a um.</p>
+        <a class="btn" href="#colecao">Ver a coleção</a>
+        <a class="btn ghost" href="#contato">Concierge de beleza</a>
+        <div class="hero-stats">
+          <div><strong>8</strong><span>Maisons em curadoria</span></div>
+          <div><strong>+120</strong><span>Produtos selecionados</span></div>
+          <div><strong>5.0</strong><span>Avaliação das clientes</span></div>
+        </div>
+      </div>
+      <img src="assets/hero.jpg" alt="Frascos de cosméticos premium em tons âmbar e dourado sobre fundo escuro elegante">
+    </div>
+  </section>
+
+  <section class="brands" id="marcas">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Marcas em destaque</p>
+        <h2>As maisons da nossa curadoria</h2>
+        <p>Selecionamos as grifes mais famosas e desejadas do universo da beleza para compor o acervo da boutique.</p>
+      </div>
+      <div class="brand-grid">
+        <div class="brand">CHANEL<small>Paris · França</small></div>
+        <div class="brand">DIOR<small>Paris · França</small></div>
+        <div class="brand">LANCÔME<small>Paris · França</small></div>
+        <div class="brand">MAC<small>Toronto · Canadá</small></div>
+        <div class="brand">ESTÉE LAUDER<small>Nova York · EUA</small></div>
+        <div class="brand">GUERLAIN<small>Paris · França</small></div>
+        <div class="brand">YVES SAINT LAURENT<small>Beauté · França</small></div>
+        <div class="brand">LA MER<small>Nova York · EUA</small></div>
+      </div>
+      <p class="brands-note">As marcas citadas pertencem aos seus respectivos detentores e são apresentadas como referência da curadoria desta boutique demonstrativa.</p>
+    </div>
+  </section>
+
+  <section id="colecao">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Coleção em destaque</p>
+        <h2>Ícones da temporada</h2>
+        <p>Peças de desejo escolhidas pela nossa equipe de curadoria — do batom perfeito ao perfume que vira assinatura pessoal.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar produtos por categoria">
+        <button class="filter-btn active" data-filter="todos" type="button">Todos</button>
+        <button class="filter-btn" data-filter="perfumes" type="button">Perfumes</button>
+        <button class="filter-btn" data-filter="maquiagem" type="button">Maquiagem</button>
+        <button class="filter-btn" data-filter="skincare" type="button">Skincare &amp; Corpo</button>
+      </div>
+      <div class="cards" id="productGrid">
+        <article class="card" data-cat="perfumes">
+          <img src="assets/perfume-n5.jpg" alt="Frasco do perfume Nº5 Eau de Parfum">
+          <div class="card-body">
+            <p class="brandline">Chanel</p>
+            <h3>Nº5 Eau de Parfum — 100 ml</h3>
+            <p>O floral aldeídico mais icônico da perfumaria mundial. Um frasco-objeto de desejo, atemporal e absolutamente feminino.</p>
+            <p class="price">R$ 1.149,90 <small>em até 10x</small></p>
+            <a class="btn" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20perfume%20N%C2%BA5%20da%20Chanel." target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+        <article class="card" data-cat="perfumes">
+          <img src="assets/perfume-coco-noir.jpg" alt="Frasco preto do perfume Coco Noir com flores vermelhas ao fundo">
+          <div class="card-body">
+            <p class="brandline">Chanel</p>
+            <h3>Coco Noir Eau de Parfum — 100 ml</h3>
+            <p>Oriental luminoso de bergamota, rosa e patchouli. Intensidade e mistério em um frasco negro de linhas puras.</p>
+            <p class="price">R$ 989,90 <small>em até 10x</small></p>
+            <a class="btn" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20perfume%20Coco%20Noir%20da%20Chanel." target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+        <article class="card" data-cat="maquiagem">
+          <img src="assets/batom.jpg" alt="Batom vermelho e gloss em embalagem espelhada">
+          <div class="card-body">
+            <p class="brandline">Clinique</p>
+            <h3>Batom Rouge Impact — Cor Ícone</h3>
+            <p>Cor intensa com acabamento aveludado e hidratação profunda. O vermelho definitivo para qualquer ocasião.</p>
+            <p class="price">R$ 189,90 <small>em até 3x</small></p>
+            <a class="btn" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Batom%20Rouge%20Impact." target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+        <article class="card" data-cat="maquiagem">
+          <img src="assets/paleta.jpg" alt="Paleta profissional de sombras aberta sendo segurada com um pincel">
+          <div class="card-body">
+            <p class="brandline">MAC</p>
+            <h3>Paleta de Sombras Édition Pro</h3>
+            <p>Tons neutros e cintilantes de alta pigmentação, escolhidos para transitar do dia a dia ao tapete vermelho.</p>
+            <p class="price">R$ 429,90 <small>em até 6x</small></p>
+            <a class="btn" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Paleta%20de%20Sombras%20%C3%89dition%20Pro%20da%20MAC." target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+        <article class="card" data-cat="maquiagem">
+          <img src="assets/kit-essenciais.jpg" alt="Kit de pincéis e maquiagem em tons rosé gold sobre fundo creme">
+          <div class="card-body">
+            <p class="brandline">Curadoria Lumière</p>
+            <h3>Kit Essenciais Rose Gold</h3>
+            <p>Pincéis profissionais, máscara de cílios e os finalizadores indispensáveis em uma composição digna de penteadeira de cinema.</p>
+            <p class="price">R$ 349,90 <small>em até 6x</small></p>
+            <a class="btn" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Kit%20Essenciais%20Rose%20Gold." target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+        <article class="card" data-cat="skincare">
+          <img src="assets/ritual-skincare.jpg" alt="Produtos de skincare premium com rolo de jade e perfume sobre tecido claro">
+          <div class="card-body">
+            <p class="brandline">Estée Lauder</p>
+            <h3>Ritual de Skincare Renovador</h3>
+            <p>Limpeza, tratamento e hidratação em um ritual completo com os clássicos de skincare da maison americana.</p>
+            <p class="price">R$ 899,90 <small>em até 10x</small></p>
+            <a class="btn" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Ritual%20de%20Skincare%20Renovador." target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+        <article class="card" data-cat="skincare">
+          <img src="assets/locao-corporal.jpg" alt="Loção corporal premium em tubo branco minimalista sobre tecido claro">
+          <div class="card-body">
+            <p class="brandline">Nécessaire</p>
+            <h3>The Body Lotion — Émulsion Corps</h3>
+            <p>Hidratação corporal de textura rica e fragrância neutra, no minimalismo elegante que virou objeto de desejo.</p>
+            <p class="price">R$ 289,90 <small>em até 4x</small></p>
+            <a class="btn" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20lo%C3%A7%C3%A3o%20corporal%20The%20Body%20Lotion." target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ritual" id="ritual">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">O Ritual Lumière</p>
+        <h2>Mais que uma compra, uma experiência</h2>
+        <p>Na LUMIÈRE, cada cliente é recebida por um concierge de beleza que entende de pele, de cor e de ocasião.</p>
+      </div>
+      <div class="ritual-grid">
+        <img src="assets/atendimento.jpg" alt="Maquiadora aplicando batom em cliente durante atendimento personalizado">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num" aria-hidden="true">1</div>
+            <div>
+              <h3>Consultoria personalizada</h3>
+              <p>Analisamos seu tom de pele, seu estilo e sua rotina para indicar apenas o que realmente combina com você.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" aria-hidden="true">2</div>
+            <div>
+              <h3>Experimentação guiada</h3>
+              <p>Teste fragrâncias, texturas e cores com acompanhamento especializado, sem pressa e sem compromisso.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" aria-hidden="true">3</div>
+            <div>
+              <h3>Embalagem de presente</h3>
+              <p>Cada pedido sai em caixa rígida com laço de cetim e cartão manuscrito — porque luxo mora nos detalhes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials" id="depoimentos">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Clientes</p>
+        <h2>Quem vive a experiência</h2>
+        <p>Depoimentos fictícios, criados apenas para demonstrar o layout desta seção.</p>
+      </div>
+      <div class="cards">
+        <article class="testi">
+          <div class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+          <p>“Encontrei meu perfume-assinatura na primeira visita. O atendimento é de outro nível — saí de lá me sentindo em Paris.”</p>
+          <footer><strong>Mariana C.</strong>Cliente desde 2023 · São Paulo-SP</footer>
+        </article>
+        <article class="testi">
+          <div class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+          <p>“A consultoria de cores mudou minha maquiagem. Nunca mais errei o tom da base nem do batom.”</p>
+          <footer><strong>Fernanda A.</strong>Cliente desde 2024 · Campinas-SP</footer>
+        </article>
+        <article class="testi">
+          <div class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+          <p>“Compro todos os presentes da família aqui. A embalagem é tão linda que virou parte do presente.”</p>
+          <footer><strong>Beatriz L.</strong>Cliente desde 2022 · Curitiba-PR</footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contato">
+    <div class="container contact-grid">
+      <div>
+        <p class="eyebrow">Contato</p>
+        <h2>Fale com nosso concierge</h2>
+        <p>Atendimento personalizado pelo WhatsApp para indicações, encomendas e presentes. Endereço e contatos fictícios, apenas para demonstração.</p>
+        <ul>
+          <li><strong>Endereço:</strong> Av. das Figueiras, 1200 — Jardins, São Paulo-SP</li>
+          <li><strong>WhatsApp:</strong> (11) 99999-9999</li>
+          <li><strong>E-mail:</strong> concierge@lumiere-beauty.example</li>
+          <li><strong>Instagram:</strong> @lumiere.beauty</li>
+        </ul>
+        <p style="margin-top:1.4rem"><a class="btn" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20atendimento%20do%20concierge%20da%20LUMI%C3%88RE." target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
+      </div>
+      <div class="hours">
+        <h3>Horários da boutique</h3>
+        <table>
+          <tr><td>Segunda a sexta</td><td>10h às 20h</td></tr>
+          <tr><td>Sábado</td><td>10h às 18h</td></tr>
+          <tr><td>Domingo</td><td>Concierge on-line</td></tr>
+        </table>
+        <p style="margin-top:1rem;color:var(--muted);font-size:.92rem">Atendimentos de consultoria de cor e fragrância com hora marcada, de terça a sábado.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="logo">LUMI<span>È</span>RE</p>
+    <p>LUMIÈRE Cosméticos Premium — boutique fictícia criada como site de demonstração de portfólio. Marcas, produtos, preços, endereço e depoimentos são ilustrativos e não representam parceria oficial com as maisons citadas.</p>
+    <p>Site de demonstração criado por Vinícius Almendanha de Souza — Desenvolvedor Web (HTML, JavaScript e Web Design).</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20LUMI%C3%88RE%20e%20quero%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+(function(){
+  var menuBtn=document.getElementById('menuBtn');
+  var nav=document.getElementById('mainNav');
+  menuBtn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}
+  });
+  var buttons=document.querySelectorAll('.filter-btn');
+  var cards=document.querySelectorAll('#productGrid .card');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      buttons.forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var show=(f==='todos'||card.getAttribute('data-cat')===f);
+        card.style.display=show?'':'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
