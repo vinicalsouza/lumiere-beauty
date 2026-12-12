@@ -12,3 +12,8 @@ Site de demonstração de portfólio: boutique fictícia de cosméticos de luxo 
 - **Validação:** W3C Nu Html Checker — 0 erros (2026-12-06)
 
 Site de demonstração criado por Vinícius Almendanha de Souza — Desenvolvedor Web (HTML, JavaScript e Web Design).
+
+
+---
+
+© 2026 Vinícius Almendanha de Souza / Forja Tech — demonstração de portfólio. Vedados o uso comercial, a cópia e a redistribuição sem autorização escrita. O pacote completo, com guia e licença de uso, está nas lojas oficiais.
